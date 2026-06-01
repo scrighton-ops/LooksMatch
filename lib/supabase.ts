@@ -3,9 +3,8 @@ import { createClient } from "@supabase/supabase-js";
 import * as SecureStore from "expo-secure-store";
 import Constants from "expo-constants";
 
-const url = Constants.expoConfig?.extra?.supabaseUrl as string;
-const anonKey = Constants.expoConfig?.extra?.supabaseAnonKey as string;
-
+const url = "https://ebjddyortmdlpdrszity.supabase.co";
+const anonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImViamRkeW9ydG1kbHBkcnN6aXR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAzMjk0MTksImV4cCI6MjA5NTkwNTQxOX0.4ow2NAtjXik2tobzwKUhYe44Y5habwY36s3-x3xU-Qo";
 if (!url || !anonKey) {
   console.warn("Supabase env vars missing. Check your .env file.");
 }

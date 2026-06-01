@@ -19,15 +19,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       "expo-image-picker",
       { photosPermission: "Allow LooksMatch to access your photos to set up your profile." }
     ],
-    [
-      "expo-notifications",
-      { icon: "./assets/notification-icon.png", color: "#111111" }
-    ]
   ],
   experiments: { typedRoutes: true },
   extra: {
     supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL,
     supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
-    eas: { projectId: "REPLACE_WITH_EAS_PROJECT_ID" }
   }
 });

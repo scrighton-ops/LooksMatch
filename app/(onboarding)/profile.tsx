@@ -43,21 +43,21 @@ export default function ProfileSetup() {
       birthdate,
       gender,
       interested_in: interestedIn,
-      onboarding_complete: false
+      onboarding_complete: true
     });
     if (error) return Alert.alert("Error", error.message);
-    router.push("/(onboarding)/photos");
+    router.replace("/(tabs)/deck");
   }
 
   return (
     <ScrollView className="flex-1 bg-cloud px-6 pt-4" contentContainerStyle={{ paddingBottom: 40 }}>
       <Text className="text-2xl font-bold text-ink mb-4">About you</Text>
-      <TextInput className="border border-gray-300 rounded-xl px-4 py-3 mb-3 bg-white"
-        placeholder="Display name" value={displayName} onChangeText={setDisplayName} />
-      <TextInput className="border border-gray-300 rounded-xl px-4 py-3 mb-3 bg-white"
-        placeholder="Birthdate (YYYY-MM-DD)" value={birthdate} onChangeText={setBirthdate} />
-      <TextInput className="border border-gray-300 rounded-xl px-4 py-3 mb-4 bg-white h-24"
-        placeholder="Short bio" multiline value={bio} onChangeText={setBio} />
+      <TextInput className="border border-gray-300 rounded-xl px-4 py-3 mb-3 bg-white text-ink"
+        placeholder="Display name" placeholderTextColor="#9ca3af" value={displayName} onChangeText={setDisplayName} />
+      <TextInput className="border border-gray-300 rounded-xl px-4 py-3 mb-3 bg-white text-ink"
+        placeholder="Birthdate (YYYY-MM-DD)" placeholderTextColor="#9ca3af" value={birthdate} onChangeText={setBirthdate} />
+      <TextInput className="border border-gray-300 rounded-xl px-4 py-3 mb-4 bg-white h-24 text-ink"
+        placeholder="Short bio" placeholderTextColor="#9ca3af" multiline value={bio} onChangeText={setBio} />
 
       <Text className="font-semibold text-ink mb-2">I am a…</Text>
       <View className="flex-row flex-wrap gap-2 mb-4">
