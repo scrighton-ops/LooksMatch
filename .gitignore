@@ -1,0 +1,21 @@
+# deps
+node_modules/
+# expo
+.expo/
+dist/
+web-build/
+*.orig.*
+# env / secrets
+.env
+.env.*
+!.env.example
+# native
+ios/
+android/
+# misc
+npm-debug.*
+*.log
+.DS_Store
+# supabase local
+supabase/.branches/
+supabase/.temp/
