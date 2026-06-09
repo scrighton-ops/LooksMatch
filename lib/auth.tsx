@@ -32,8 +32,13 @@ export function AuthProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data }) => {
       setSession(data.session);
-      if (data.session) await refreshProfile();
-      setLoading(false);
+      try {
+        if (data.session) await refreshProfile();
+      } catch (_) {
+        // network or schema error — don't block the app
+      } finally {
+        setLoading(false);
+      }
     });
     const { data: sub } = supabase.auth.onAuthStateChange(async (_e, s) => {
       setSession(s);

@@ -156,7 +156,7 @@ security definer set search_path = public as $$
     )
     and (                                        -- score band: within ±1.5
       me.score is null or p.score is null
-      or abs(p.score - me.score) <= 1.5
+      or abs(p.score - me.score) <= 0.75
     )
   order by
     abs(coalesce(p.score, me.score, 0) - coalesce(me.score, 0)) asc nulls last,

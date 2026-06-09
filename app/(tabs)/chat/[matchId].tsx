@@ -29,31 +29,50 @@ export default function Chat() {
 
   return (
     <KeyboardAvoidingView
-      className="flex-1 bg-cloud"
+      className="flex-1 bg-background"
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
+      <View className="flex-row items-center px-5 pt-14 pb-4 bg-background"
+        style={{ borderBottomWidth: 1, borderBottomColor: "#1f1f1f" }}>
+        <Text className="flex-1 text-center text-on-surface font-semibold text-base">Match</Text>
+      </View>
+
       <FlatList
         ref={listRef}
         data={messages}
         keyExtractor={(m) => m.id}
-        contentContainerStyle={{ padding: 16 }}
+        contentContainerStyle={{ padding: 16, gap: 8 }}
         onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
         renderItem={({ item }) => {
           const mine = item.sender_id === me;
           return (
-            <View className={`my-1 max-w-[80%] rounded-2xl px-4 py-2 ${mine ? "self-end bg-ink" : "self-start bg-white border border-gray-200"}`}>
-              <Text className={mine ? "text-white" : "text-ink"}>{item.body}</Text>
+            <View
+              className={`max-w-[80%] rounded-xl px-4 py-2 ${mine ? "self-end" : "self-start"}`}
+              style={mine
+                ? { backgroundColor: "#c9a84c", borderBottomRightRadius: 4, shadowColor: "#c9a84c", shadowOpacity: 0.15, shadowRadius: 12, shadowOffset: { width: 0, height: 0 } }
+                : { backgroundColor: "#1e1e1e", borderBottomLeftRadius: 4, borderWidth: 1, borderColor: "#2a2a2a" }
+              }
+            >
+              <Text style={{ color: mine ? "#0a0a0a" : "#e9e1d7" }}>{item.body}</Text>
             </View>
           );
         }}
       />
-      <View className="flex-row items-center px-3 py-2 border-t border-gray-200 bg-white">
+
+      <View className="flex-row items-center px-4 py-3 bg-surface"
+        style={{ borderTopWidth: 1, borderTopColor: "#1f1f1f" }}>
         <TextInput
-          className="flex-1 px-4 py-2 bg-cloud rounded-full mr-2"
-          placeholder="Message…" value={text} onChangeText={setText}
+          className="flex-1 px-4 py-2 rounded-xl text-on-surface mr-3"
+          style={{ backgroundColor: "#141414", borderWidth: 1, borderColor: "#2a2a2a" }}
+          placeholder="Type a message..." placeholderTextColor="#4b5563"
+          value={text} onChangeText={setText}
         />
-        <Pressable className="bg-ink rounded-full px-5 py-2 active:opacity-80" onPress={onSend}>
-          <Text className="text-white font-semibold">Send</Text>
+        <Pressable
+          className="w-11 h-11 rounded-full items-center justify-center active:opacity-70"
+          style={{ backgroundColor: "#c9a84c", shadowColor: "#c9a84c", shadowOpacity: 0.15, shadowRadius: 12, shadowOffset: { width: 0, height: 0 } }}
+          onPress={onSend}
+        >
+          <Text className="text-black font-bold text-base">↑</Text>
         </Pressable>
       </View>
     </KeyboardAvoidingView>

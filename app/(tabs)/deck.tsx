@@ -30,21 +30,22 @@ export default function Deck() {
   };
 
   if (loading) {
-    return <View className="flex-1 items-center justify-center bg-cloud"><ActivityIndicator /></View>;
+    return <View className="flex-1 items-center justify-center bg-background"><ActivityIndicator color="#c9a84c" /></View>;
   }
 
   if (cards.length === 0) {
     return (
-      <View className="flex-1 items-center justify-center bg-cloud px-8">
-        <Text className="text-lg text-gray-600 text-center">
-          No one new right now. Check back soon.
+      <View className="flex-1 items-center justify-center bg-background px-8">
+        <Text className="text-primary-container text-5xl mb-4">✦</Text>
+        <Text className="text-on-secondary-container text-base text-center">
+          No one new right now.{"\n"}Check back soon.
         </Text>
       </View>
     );
   }
 
   return (
-    <View className="flex-1 bg-cloud">
+    <View className="flex-1 bg-background">
       <Swiper
         ref={ref}
         data={cards}

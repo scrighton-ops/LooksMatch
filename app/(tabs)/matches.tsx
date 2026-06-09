@@ -13,24 +13,44 @@ export default function Matches() {
   }, []);
 
   if (loading) {
-    return <View className="flex-1 items-center justify-center bg-cloud"><ActivityIndicator /></View>;
+    return <View className="flex-1 items-center justify-center bg-background"><ActivityIndicator color="#c9a84c" /></View>;
   }
 
   return (
-    <View className="flex-1 bg-cloud">
+    <View className="flex-1 bg-background pt-14">
+      <Text className="text-3xl font-bold text-on-surface px-5 mb-6">Matches</Text>
       <FlatList
         data={matches}
         keyExtractor={(m) => m.id}
+        contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}
         ListEmptyComponent={
-          <Text className="text-center text-gray-500 mt-16">No matches yet — keep swiping.</Text>
+          <View className="items-center mt-24 px-8">
+            <Text className="text-on-secondary-container text-center text-base">Keep swiping to find your matches.</Text>
+          </View>
         }
         renderItem={({ item }) => (
           <Pressable
-            className="px-6 py-4 border-b border-gray-200 active:bg-gray-100"
             onPress={() => router.push(`/(tabs)/chat/${item.id}`)}
+            className="active:opacity-70"
+            style={{
+              backgroundColor: "#141414",
+              borderRadius: 16,
+              padding: 16,
+              borderWidth: 1,
+              borderColor: "#1f1f1f",
+              borderLeftWidth: 3,
+              borderLeftColor: "#c9a84c",
+            }}
           >
-            <Text className="text-ink font-medium">Match · {item.id.slice(0, 8)}</Text>
-            <Text className="text-gray-500 text-sm">Tap to chat</Text>
+            <View className="flex-row items-center gap-x-3">
+              <View className="w-11 h-11 rounded-full bg-surface-container items-center justify-center">
+                <Text className="text-primary-container font-bold text-base">{item.id.slice(0, 2).toUpperCase()}</Text>
+              </View>
+              <View>
+                <Text className="text-on-surface font-semibold">Match</Text>
+                <Text className="text-primary-container text-sm">Tap to chat</Text>
+              </View>
+            </View>
           </Pressable>
         )}
       />

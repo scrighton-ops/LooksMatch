@@ -11,12 +11,13 @@ export function ProfileCard({ candidate }: { candidate: Candidate }) {
         contentFit="cover"
         transition={200}
       />
-      <View className="absolute bottom-0 left-0 right-0 p-5 bg-black/40">
-        <Text className="text-white text-2xl font-bold">
+      <View className="absolute bottom-0 left-0 right-0 p-5"
+        style={{ backgroundColor: "rgba(0,0,0,0.65)" }}>
+        <Text className="text-white text-3xl font-bold tracking-tight">
           {candidate.display_name}, {candidate.age}
         </Text>
         {candidate.bio ? (
-          <Text className="text-white/90 mt-1" numberOfLines={2}>{candidate.bio}</Text>
+          <Text className="text-white mt-1 text-sm" style={{ opacity: 0.8 }} numberOfLines={2}>{candidate.bio}</Text>
         ) : null}
       </View>
     </View>
